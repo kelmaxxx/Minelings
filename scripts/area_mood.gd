@@ -4,6 +4,8 @@ extends Node
 
 @export var world_environment: WorldEnvironment
 @export var sun: DirectionalLight3D
+## Optional: accent light for the ore / props. Leave empty until you add one.
+@export var glow_light: OmniLight3D
 @export var default_theme: AreaTheme
 @export var transition_duration: float = 1.0
 
@@ -45,6 +47,9 @@ func apply_theme(theme: AreaTheme, duration: float = -1.0) -> void:
 	_tween.tween_property(env, "ambient_light_energy", theme.ambient_energy, duration)
 	_tween.tween_property(sun, "light_color", theme.sun_color, duration)
 	_tween.tween_property(sun, "light_energy", theme.sun_energy, duration)
+	if glow_light != null:
+		_tween.tween_property(glow_light, "light_color", theme.glow_color, duration)
+		_tween.tween_property(glow_light, "light_energy", theme.glow_energy, duration)
 
 
 func _apply_values(env: Environment, theme: AreaTheme) -> void:
@@ -55,3 +60,6 @@ func _apply_values(env: Environment, theme: AreaTheme) -> void:
 	env.ambient_light_energy = theme.ambient_energy
 	sun.light_color = theme.sun_color
 	sun.light_energy = theme.sun_energy
+	if glow_light != null:
+		glow_light.light_color = theme.glow_color
+		glow_light.light_energy = theme.glow_energy

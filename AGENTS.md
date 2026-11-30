@@ -1,4 +1,4 @@
-# Project: Idle Pet Miner (Godot 4.3, GDScript, 3D, mobile portrait)
+# Project: Idle Pet Miner (Godot 4.7, GDScript, 3D, mobile portrait)
 
 - Language: GDScript only. Use static typing (var x: int).
 - Renderer: Mobile. Must run smoothly on cheap Android phones.

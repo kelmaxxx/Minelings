@@ -10,3 +10,6 @@ extends Resource
 @export var ambient_energy: float = 0.7
 @export var sun_color: Color = Color.WHITE
 @export var sun_energy: float = 1.2
+## Optional accent light (ore, lantern). Energy 0 = off.
+@export var glow_color: Color = Color(1.0, 0.55, 0.25)
+@export var glow_energy: float = 0.0
