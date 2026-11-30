@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="AreaTheme" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AreaTheme" format=3 uid="uid://cae6d5iux2jo2"]
 
-[ext_resource type="Script" path="res://scripts/area_theme.gd" id="1_theme"]
+[ext_resource type="Script" uid="uid://d3xouv8mqjk1c" path="res://scripts/area_theme.gd" id="1_theme"]
 
 [resource]
 script = ExtResource("1_theme")
@@ -8,9 +8,6 @@ id = &"spawn_day"
 sky_color = Color(0.561, 0.851, 0.788, 1)
 fog_color = Color(0.78, 0.92, 0.89, 1)
 fog_density = 0.015
-ambient_color = Color(0.75, 0.85, 0.9, 1)
 ambient_energy = 0.55
 sun_color = Color(1, 0.941, 0.8, 1)
 sun_energy = 1.25
-glow_color = Color(1, 0.55, 0.25, 1)
-glow_energy = 0.0

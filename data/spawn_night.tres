@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="AreaTheme" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="AreaTheme" format=3 uid="uid://cwfuv1k6scf8s"]
 
-[ext_resource type="Script" path="res://scripts/area_theme.gd" id="1_theme"]
+[ext_resource type="Script" uid="uid://d3xouv8mqjk1c" path="res://scripts/area_theme.gd" id="1_theme"]
 
 [resource]
 script = ExtResource("1_theme")
