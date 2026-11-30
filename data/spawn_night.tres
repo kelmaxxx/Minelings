@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AreaTheme" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/area_theme.gd" id="1_theme"]
+
+[resource]
+script = ExtResource("1_theme")
+id = &"spawn_night"
+sky_color = Color(0.11, 0.14, 0.25, 1)
+fog_color = Color(0.17, 0.2, 0.34, 1)
+fog_density = 0.03
+ambient_color = Color(0.23, 0.29, 0.48, 1)
+ambient_energy = 0.35
+sun_color = Color(0.62, 0.71, 1, 1)
+sun_energy = 0.35
