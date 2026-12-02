@@ -1,6 +1,6 @@
 extends Node3D
-## Scatters placeholder props from data/props.json.
-## When real models arrive, only _make_mesh() changes; the data file stays.
+## Scatters props from data/props.json.
+## Entries with "models" load real scenes; entries without fall back to primitives.
 
 @export var props_path: String = "res://data/props.json"
 @export var scatter_seed: int = 1
@@ -24,28 +24,47 @@ func _ready() -> void:
 
 
 func _spawn(entry: Dictionary, rng: RandomNumberGenerator) -> void:
+	var clear: float = float(entry.get("clear", clear_radius))
 	var spot := Vector3.ZERO
 	for _attempt in 12:
 		spot = Vector3(
 			rng.randf_range(-half_extent, half_extent), 0.0,
 			rng.randf_range(-half_extent, half_extent)
 		)
-		if spot.length() >= clear_radius:
+		if spot.length() >= clear:
 			break
-	var size: float = float(entry.get("size", 0.4)) * rng.randf_range(0.8, 1.2)
-	var mesh := _make_mesh(String(entry.get("shape", "rock")), size)
+	var node := _make_node(entry, rng)
+	node.rotation.y = rng.randf() * TAU
+	add_child(node)
+	# Drop it so the model's lowest point rests on the ground.
+	node.position = spot + Vector3(0.0, -_visual_aabb(node).position.y, 0.0)
+
+
+func _make_node(entry: Dictionary, rng: RandomNumberGenerator) -> Node3D:
+	var scale_factor: float = float(entry.get("scale", 1.0)) * rng.randf_range(0.85, 1.15)
+	var models: Array = entry.get("models", [])
+	if not models.is_empty():
+		var path: String = models[rng.randi_range(0, models.size() - 1)]
+		var packed := load(path) as PackedScene
+		if packed != null:
+			var model := packed.instantiate() as Node3D
+			model.scale = Vector3.ONE * scale_factor
+			return model
+		push_warning("PropScatter: could not load %s, using a primitive." % path)
+	return _make_primitive(entry, scale_factor)
+
+
+func _make_primitive(entry: Dictionary, scale_factor: float) -> Node3D:
+	var size: float = float(entry.get("size", 0.4)) * scale_factor
 	var material := StandardMaterial3D.new()
 	material.albedo_color = Color(String(entry.get("color", "#9a9a9a")))
 	var prop := MeshInstance3D.new()
-	prop.mesh = mesh
+	prop.mesh = _primitive_mesh(String(entry.get("shape", "rock")), size)
 	prop.material_override = material
-	# Sit the mesh on the ground: half its own height.
-	prop.position = spot + Vector3(0.0, mesh.get_aabb().size.y * 0.5, 0.0)
-	prop.rotation.y = rng.randf() * TAU
-	add_child(prop)
+	return prop
 
 
-func _make_mesh(shape: String, size: float) -> Mesh:
+func _primitive_mesh(shape: String, size: float) -> Mesh:
 	match shape:
 		"stump":
 			var cylinder := CylinderMesh.new()
@@ -62,3 +81,21 @@ func _make_mesh(shape: String, size: float) -> Mesh:
 			sphere.radius = size
 			sphere.height = size * 1.4
 			return sphere
+
+
+## Bounding box of every mesh under root, in root's local space.
+func _visual_aabb(root: Node3D) -> AABB:
+	var meshes: Array[Node] = root.find_children("*", "MeshInstance3D", true, false)
+	if root is MeshInstance3D:
+		meshes.push_front(root)
+	var result := AABB()
+	var found := false
+	for child in meshes:
+		var mesh_instance := child as MeshInstance3D
+		if mesh_instance.mesh == null:
+			continue
+		var to_root := root.global_transform.affine_inverse() * mesh_instance.global_transform
+		var box: AABB = to_root * mesh_instance.mesh.get_aabb()
+		result = box if not found else result.merge(box)
+		found = true
+	return result
