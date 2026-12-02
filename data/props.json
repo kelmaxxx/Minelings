@@ -1,8 +1,73 @@
 {
+  "palette": {
+    "grass": "#7cc44e",
+    "leafsGreen": "#4f9a3c",
+    "leafsDark": "#3a7a2e",
+    "dirt": "#8d7b68",
+    "woodBark": "#7a5230",
+    "woodBarkDark": "#63421f",
+    "woodInner": "#c9a273",
+    "colorRed": "#d9544d",
+    "colorYellow": "#e8c04a",
+    "colorPurple": "#9a7bd4",
+    "colorTan": "#d8b98c",
+    "_defaultMat": "#9a9a9a"
+  },
   "props": [
-    { "shape": "rock",   "count": 7,  "size": 0.45, "color": "#9a9a9a" },
-    { "shape": "rock",   "count": 5,  "size": 0.24, "color": "#8a8a8a" },
-    { "shape": "stump",  "count": 2,  "size": 0.34, "color": "#7a5230" },
-    { "shape": "flower", "count": 12, "size": 0.13, "color": "#f2e06a" }
+    {
+      "shape": "rock", "count": 8, "scale": 0.55, "size": 0.45, "color": "#9a9a9a",
+      "models": [
+        "res://assets/models/rock_largeA.glb", "res://assets/models/rock_largeB.glb",
+        "res://assets/models/rock_largeC.glb", "res://assets/models/rock_largeD.glb",
+        "res://assets/models/rock_largeE.glb", "res://assets/models/rock_largeF.glb",
+        "res://assets/models/rock_tallA.glb", "res://assets/models/rock_tallB.glb",
+        "res://assets/models/rock_tallC.glb", "res://assets/models/rock_tallD.glb"
+      ]
+    },
+    {
+      "shape": "rock", "count": 6, "scale": 0.3, "size": 0.24, "color": "#8a8a8a",
+      "models": [
+        "res://assets/models/rock_smallA.glb", "res://assets/models/rock_smallB.glb",
+        "res://assets/models/rock_smallC.glb", "res://assets/models/rock_smallD.glb",
+        "res://assets/models/rock_smallE.glb", "res://assets/models/rock_smallF.glb"
+      ]
+    },
+    {
+      "shape": "stump", "count": 2, "scale": 0.6, "clear": 2.0, "size": 0.34, "color": "#7a5230",
+      "models": [
+        "res://assets/models/stump_round.glb", "res://assets/models/stump_roundDetailed.glb",
+        "res://assets/models/stump_old.glb"
+      ]
+    },
+    {
+      "shape": "flower", "count": 12, "scale": 1.0, "size": 0.13, "color": "#f2e06a",
+      "models": [
+        "res://assets/models/flower_redA.glb", "res://assets/models/flower_yellowA.glb",
+        "res://assets/models/flower_purpleA.glb"
+      ]
+    },
+    {
+      "shape": "grass", "count": 8, "scale": 1.0, "size": 0.2, "color": "#6fae4a",
+      "models": [
+        "res://assets/models/grass.glb", "res://assets/models/grass_large.glb"
+      ]
+    },
+    {
+      "shape": "mushroom", "count": 3, "scale": 0.8, "size": 0.16, "color": "#c0504d",
+      "models": [
+        "res://assets/models/mushroom_red.glb", "res://assets/models/mushroom_tan.glb"
+      ]
+    },
+    {
+      "shape": "log", "count": 1, "scale": 0.7, "size": 0.3, "color": "#7a5230",
+      "models": ["res://assets/models/log.glb"]
+    },
+    {
+      "shape": "tree", "count": 3, "scale": 0.8, "clear": 3.2, "size": 0.9, "color": "#3f7a3a",
+      "models": [
+        "res://assets/models/tree_pineDefaultA.glb", "res://assets/models/tree_pineRoundA.glb",
+        "res://assets/models/tree_default.glb", "res://assets/models/tree_small.glb"
+      ]
+    }
   ]
 }
