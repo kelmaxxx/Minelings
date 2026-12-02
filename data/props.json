@@ -1,0 +1,8 @@
+{
+  "props": [
+    { "shape": "rock",   "count": 7,  "size": 0.45, "color": "#9a9a9a" },
+    { "shape": "rock",   "count": 5,  "size": 0.24, "color": "#8a8a8a" },
+    { "shape": "stump",  "count": 2,  "size": 0.34, "color": "#7a5230" },
+    { "shape": "flower", "count": 12, "size": 0.13, "color": "#f2e06a" }
+  ]
+}
