@@ -1,7 +1,8 @@
-# Project: Idle Pet Miner (Godot 4.7, GDScript, 3D, mobile portrait)
+# Project: Idle Pet Miner (Godot 4.7, GDScript, 3D, PC / Steam, landscape)
 
 - Language: GDScript only. Use static typing (var x: int).
-- Renderer: Mobile. Must run smoothly on cheap Android phones.
+- Renderer: Forward+. Must hold 60 fps on a mid-range desktop and the
+  Steam Deck (1280x800).
 - Fixed orthogonal isometric camera. UI is 2D Control nodes.
 - Folders: assets/models, assets/ui, scenes/, scripts/, data/
 - All game data (pets, ores, areas, upgrades, themes) lives in data/ as
