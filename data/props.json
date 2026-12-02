@@ -1,4 +1,18 @@
 {
+  "palette": {
+    "grass": "#7cc44e",
+    "leafsGreen": "#4f9a3c",
+    "leafsDark": "#3a7a2e",
+    "dirt": "#8d7b68",
+    "woodBark": "#7a5230",
+    "woodBarkDark": "#63421f",
+    "woodInner": "#c9a273",
+    "colorRed": "#d9544d",
+    "colorYellow": "#e8c04a",
+    "colorPurple": "#9a7bd4",
+    "colorTan": "#d8b98c",
+    "_defaultMat": "#9a9a9a"
+  },
   "props": [
     {
       "shape": "rock", "count": 8, "scale": 0.55, "size": 0.45, "color": "#9a9a9a",

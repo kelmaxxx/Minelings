@@ -9,6 +9,9 @@ extends Node3D
 ## Props stay inside this square (half the island, minus a margin).
 @export var half_extent: float = 4.4
 
+var _palette: Dictionary = {}
+var _materials: Dictionary = {}
+
 
 func _ready() -> void:
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(props_path))
@@ -16,6 +19,7 @@ func _ready() -> void:
 		push_warning("PropScatter: could not read %s as JSON." % props_path)
 		return
 	var data: Dictionary = parsed
+	_palette = data.get("palette", {})
 	var rng := RandomNumberGenerator.new()
 	rng.seed = scatter_seed
 	for entry: Dictionary in data.get("props", []):
@@ -49,6 +53,7 @@ func _make_node(entry: Dictionary, rng: RandomNumberGenerator) -> Node3D:
 		if packed != null:
 			var model := packed.instantiate() as Node3D
 			model.scale = Vector3.ONE * scale_factor
+			_apply_palette(model)
 			return model
 		push_warning("PropScatter: could not load %s, using a primitive." % path)
 	return _make_primitive(entry, scale_factor)
@@ -81,6 +86,25 @@ func _primitive_mesh(shape: String, size: float) -> Mesh:
 			sphere.radius = size
 			sphere.height = size * 1.4
 			return sphere
+
+
+## Recolours imported models by material name, so any kit matches our palette.
+func _apply_palette(root: Node3D) -> void:
+	for child in root.find_children("*", "MeshInstance3D", true, false):
+		var mesh_instance := child as MeshInstance3D
+		if mesh_instance.mesh == null:
+			continue
+		for surface in mesh_instance.mesh.get_surface_count():
+			var source := mesh_instance.get_active_material(surface)
+			if source == null or not _palette.has(source.resource_name):
+				continue
+			var key := String(source.resource_name)
+			if not _materials.has(key):
+				var material := StandardMaterial3D.new()
+				material.albedo_color = Color(String(_palette[key]))
+				material.roughness = 1.0
+				_materials[key] = material
+			mesh_instance.set_surface_override_material(surface, _materials[key])
 
 
 ## Bounding box of every mesh under root, in root's local space.
