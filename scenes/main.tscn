@@ -25,7 +25,6 @@ albedo_color = Color(0.72, 0.66, 0.58, 1)
 [sub_resource type="BoxMesh" id="Box_cube"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0vlgi"]
-transparency = 1
 albedo_color = Color(0.24705882, 0.7490196, 0.68235296, 1)
 roughness = 0.2
 
@@ -36,17 +35,18 @@ size = Vector2(60, 60)
 albedo_color = Color(0.9098039, 0.8117647, 0.56078434, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_1bfq0"]
-size = Vector3(10.6, 0.6, 10.6)
+size = Vector3(12, 0.6, 12)
 
 [node name="Main" type="Node3D" unique_id=1922355483]
 
 [node name="Glow" type="OmniLight3D" parent="." unique_id=1967475580]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 
-[node name="AreaMood" type="Node" parent="Glow" unique_id=2073302368 node_paths=PackedStringArray("world_environment", "sun")]
+[node name="AreaMood" type="Node" parent="Glow" unique_id=2073302368 node_paths=PackedStringArray("world_environment", "sun", "glow_light")]
 script = ExtResource("1_mood")
 world_environment = NodePath("../../WorldEnvironment")
 sun = NodePath("../../Sun")
+glow_light = NodePath("..")
 default_theme = ExtResource("2_day")
 transition_duration = 1.5
 
@@ -60,7 +60,7 @@ shadow_enabled = true
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1979363217]
 transform = Transform3D(0.70710677, -0.40824434, 0.577353, 0, 0.8165005, 0.5773447, -0.70710677, -0.40824434, 0.577353, 10, 10, 10)
 projection = 1
-size = 10.0
+size = 12.0
 
 [node name="Floor" type="MeshInstance3D" parent="." unique_id=53089041]
 material_override = SubResource("Material_floor")
