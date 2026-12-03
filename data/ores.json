@@ -1,0 +1,10 @@
+{
+  "ores": [
+    {
+      "id": "stone",
+      "name": "Stone",
+      "coins_per_tick": 1,
+      "seconds_per_tick": 1.0
+    }
+  ]
+}
